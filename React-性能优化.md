@@ -24,6 +24,7 @@ this.setState({left: this.state.left + 10}).
 JS 实现不可变数据一般都是浅拷贝（即一层拷贝），依然无法解决对象嵌套的情况，而深拷贝有存在性能问题。
 JS 实现不可变数据的终极解决方案：immutable.js 实现即解决方案。
 不可变数据是由纯函数来生产的，因此要实现不可变数据首先要实现纯函数。
+MORE: immutable.js 实现原理
 > https://segmentfault.com/a/1190000008780076
 
 ### 函数的 bind 方法和属性中的匿名函数的问题
