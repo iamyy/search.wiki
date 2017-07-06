@@ -19,4 +19,5 @@ shallowEqual:
 
 使用 shallowEqual 有一个前提：组件的 state 和 props 必须是不可变的对象。即 shallowEqual(this.state, nextState) 和 shallowEqual( this.props, nextProps )，中的前后两个参数不能是同一个对象的引用。
 
-JS 实现不可变数据一般都是浅拷贝（即一层拷贝），而深拷贝有存在性能问题。解决方案：immutable.js 实现即解决方案。
+JS 实现不可变数据一般都是浅拷贝（即一层拷贝），依然无法解决对象嵌套的情况，而深拷贝有存在性能问题。
+JS 实现不可变数据的终极解决方案：immutable.js 实现即解决方案。
