@@ -55,3 +55,4 @@ render() {
 1、避免一两个子组件更新而导致整个 List 容器组件更新。即应该让子组件自行响应 store 变化，并避免数组对象更新。
 2、每个子元素要合理利用 shouldComponentUpdate 优化。
 3、数组长度和顺序没变化时，可以不更新父容器组件（即无需变动 render 里的 item 组件的个数和顺序），与 1 思路一致。
+4、数组元素如果是对象（可变），那么为了 shallowEqual 友好，应该在变动时，生成一个新的对象。否则，shallowEqual 总返回 true => shouldComponentUpdate 返回 false => 本该更新的页面没能更新成功。
