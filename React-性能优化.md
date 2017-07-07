@@ -39,6 +39,7 @@ render() {
 
 ### 使用 shouldComponentUpdate 优化的实践方案
 > https://medium.com/@esamatti/react-js-pure-render-performance-anti-pattern-fb88c101332f
+
 一个宗旨：要在 shouldComponentUpdate 中正确+高效的知道是否需要 re-render。
 有时，正确和高效是两个相互制约的条件：
 
