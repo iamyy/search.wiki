@@ -57,3 +57,18 @@ render() {
 2、每个子元素要合理利用 shouldComponentUpdate 优化。
 3、数组长度和顺序没变化时，可以不更新父容器组件（即无需变动 render 里的 item 组件的个数和顺序），与 1 思路一致。
 4、数组元素如果是对象（可变），那么为了 shallowEqual 友好，应该在变动时，生成一个新的对象。否则，shallowEqual 总返回 true => shouldComponentUpdate 返回 false => 本该更新的页面没能更新成功。
+
+
+### 与 Redux 结合
+mapStateToProps 中如果出现类似：
+``` javascript
+const oddItems = []; 
+oddItems = items.map(( item )=>{
+  return item % 2 !== 0;
+});
+return {
+  oddItems,
+}
+```
+oddItems 每次都是一个全新的数组对象。如果仅使用 shallowEqual，则无论如何都会导致 re-render。因此，可以将 oddItems 的计算结果记录下来，下次返回同一个结果的引用即可。
+
