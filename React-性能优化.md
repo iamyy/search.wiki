@@ -47,7 +47,8 @@ render() {
 
 2. 如果降级一下，容忍有一些多余的 render，但必须结果”正确“，即渲染结果跟数据匹配。那么就需要不可变数据配合 shallowEqual。成本相对较低。但项目实现 immutable 依然是要付出成本的。
 
-3. 再降级，对于天然实现了不可变数据的组件，即组件属性都是不可变值时，大胆的使用 shallowEqual 即可（也即直接继承 PureComponent） 。对于属性值存在可变值时，建议对该组件有针对性的实现 shouldComponentUpdate 的判断。比如，如果一个属性值是数组（可变值），那么在一些业务场景中，是否数组长度不变，就认为是没有变化？再比如属性值是一个复杂对象，是否对象的 id 没有变化就认为组件不用更新？但这会导致 shouldComponentUpdate 代码逻辑复杂。
+3. 再降级，对于天然实现了不可变数据的组件，即组件属性都是不可变值时，大胆的使用 shallowEqual 即可（也即直接继承 PureComponent） 。对于属性值存在可变值时，建议对该组件有针对性的实现 shouldComponentUpdate 的判断。比如，如果一个属性值是数组（可变值），那么在一些业务场景中，是否数组长度不变，就认为是没有变化？再比如属性值是一个复杂对象，是否对象的 id 没有变化就认为组件不用更新？但这会导致 shouldComponentUpdate 代码逻辑复杂。或者是否可以将对象属性映射为一个不可变类型的数据，比如字符串。
+> https://medium.com/@alexandereardon/performance-optimisations-for-react-applications-b453c597b191
 
 4. 在使用 shallowEqual 时，要注意的是，对于可变值属性，意味将其变成不可变，只能导致组件必会被重新渲染。因此，可变值需要在"真的有变化时"，成为一个新值（新的对象实例）。只有这样这样对 shallowEqual 的判断是最友好和最优化的。(使用 reselect 库)
 
