@@ -52,7 +52,7 @@ render() {
 
 4. 在使用 shallowEqual 时，要注意的是，对于可变值属性，一味的将其变成不可变，只能导致组件必会被重新渲染。因此，可变值需要在"真的有变化时"，成为一个新值（新的对象实例）。只有这样这样对 shallowEqual 的判断是最友好和最优化的。(使用 reselect 库)
 
-5. shouldComponentUpdate 也是容易引入bug的地方。
+5. shouldComponentUpdate 也是容易引入bug的地方。而且也要考虑本身的性能问题。
 
 ### List 型组件优化策略
 1、避免一两个子组件更新而导致整个 List 容器组件更新。即应该让子组件自行响应 store 变化，并避免数组对象更新。
