@@ -54,6 +54,8 @@ render() {
 
 5. shouldComponentUpdate 也是容易引入bug的地方。而且也要考虑本身的性能问题。
 
+6. 实现一个好的 shouldComponentUpdate就像： ![](http://jamesknelson.com/wp-content/uploads/2016/05/how-to-draw-an-owl-2.jpg)
+
 ### List 型组件优化策略
 1、避免一两个子组件更新而导致整个 List 容器组件更新。即应该让子组件自行响应 store 变化，并避免数组对象更新。
 2、每个子元素要合理利用 shouldComponentUpdate 优化。
