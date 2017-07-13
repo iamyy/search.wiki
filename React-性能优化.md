@@ -77,3 +77,17 @@ oddItems 每次都是一个全新的数组对象。如果仅使用 shallowEqual�
 
 ### 使用 jsProfiler 调试
 > http://jamesknelson.com/should-i-use-shouldcomponentupdate/
+
+
+### Redux
+主要操作点：
+1. 在中间件中处理 action
+2. 在 action 被 dispatch 之后，通知订阅者
+3. 根据新的 state 更新 UI
+只要情况足够复杂，任何一点都可能成为性能瓶颈。
+
+#### 使用 reselect
+即针对操作点 3 进行优化。提高 mapStateToProps 方法的执行效率。
+将 props 的计算拆分。
+> http://blog.rangle.io/react-and-redux-performance-with-reselect/
+> https://github.com/neilff/react-redux-performance
