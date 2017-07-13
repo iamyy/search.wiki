@@ -88,6 +88,7 @@ oddItems 每次都是一个全新的数组对象。如果仅使用 shallowEqual�
 
 #### 使用 reselect
 即针对操作点 3 进行优化。提高 mapStateToProps 方法的执行效率。
-将 props 的计算拆分。
+将 props 的计算拆分，独立到单独的文件中，将 state 的计算对组件透明，有利于 state 的重构和测试。
 > http://blog.rangle.io/react-and-redux-performance-with-reselect/
 > https://github.com/neilff/react-redux-performance
+> http://randycoulman.com/blog/2016/09/13/encapsulating-the-redux-state-tree/
